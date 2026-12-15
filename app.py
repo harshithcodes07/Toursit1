@@ -58,6 +58,19 @@ def inject_user():
     # Makes `logged_in_user` available in every template automatically
     return {"logged_in_user": current_user()}
 
+
+# -----------------------------
+# TEMPORARY: shows which files Render can see. Delete after fixing.
+# -----------------------------
+@app.route("/debug")
+def debug_files():
+    lines = []
+    for root, dirs, files in os.walk(BASE_DIR):
+        dirs[:] = [d for d in dirs if d not in (".git", ".venv", "__pycache__")]
+        for f in sorted(files):
+            lines.append(os.path.relpath(os.path.join(root, f), BASE_DIR))
+    return "<pre>BASE_DIR: " + BASE_DIR + "\n\n" + "\n".join(sorted(lines)) + "</pre>"
+
 # -----------------------------
 # Landing / Welcome page
 # -----------------------------
