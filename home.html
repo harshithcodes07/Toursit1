@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<section class="hero hero-small">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        {% if logged_in_user %}
+        <h1>Welcome back, <span>{{ logged_in_user }}</span>!</h1>
+        {% else %}
+        <h1>Welcome to <span>TouristGuide</span></h1>
+        {% endif %}
+        <p class="hero-subtitle">Where would you like to go today?</p>
+
+        <form class="search-box" action="{{ url_for('explore') }}" method="GET">
+            <input type="text" name="q" placeholder="Search Hampi, Mysore, or Coorg..." autocomplete="off">
+            <button type="submit">🔍 Search</button>
+        </form>
+    </div>
+</section>
+
+<section class="section-container">
+    <h2 class="section-title">Popular Destinations</h2>
+    <div class="destination-grid">
+        <a href="{{ url_for('hampi') }}" class="destination-card">
+            <img src="{{ url_for('static', filename='images/hampi.jpg') }}" alt="Hampi" onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=600'">
+            <div class="destination-info">
+                <h3>Hampi</h3>
+                <p>Ancient ruins & UNESCO heritage site</p>
+            </div>
+        </a>
+        <a href="{{ url_for('mysore') }}" class="destination-card">
+            <img src="{{ url_for('static', filename='images/mysore.jpg') }}" alt="Mysore" onerror="this.src='https://images.unsplash.com/photo-1600100397608-f00312c6d78e?w=600'">
+            <div class="destination-info">
+                <h3>Mysore</h3>
+                <p>Royal palaces & vibrant culture</p>
+            </div>
+        </a>
+        <a href="{{ url_for('coorg') }}" class="destination-card">
+            <img src="{{ url_for('static', filename='images/coorg.jpg') }}" alt="Coorg" onerror="this.src='https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=600'">
+            <div class="destination-info">
+                <h3>Coorg</h3>
+                <p>Misty hills & coffee plantations</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<section class="cta-banner">
+    <h2>Ready to plan your trip?</h2>
+    <p>Check out hotels and restaurants curated just for you.</p>
+    <div class="hero-buttons">
+        <a href="{{ url_for('hotels') }}" class="btn btn-primary">View Hotels</a>
+        <a href="{{ url_for('restaurants') }}" class="btn btn-outline-light">View Restaurants</a>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_macros.html" import photo %}
+{% block title %}Coorg{% endblock %}
+{% block content %}
+
+<section class="place-hero" style="background-image: url('{{ url_for('static', filename='images/coorg.jpg') }}');">
+    <div class="place-hero-overlay"></div>
+    <div class="place-hero-content">
+        <h1>Coorg</h1>
+        <p>The Scotland of India</p>
+    </div>
+</section>
+
+<section class="section-container place-details">
+    <div class="place-grid">
+        <div class="place-main">
+            <h2>History</h2>
+            <p>Coorg (Kodagu) is a hilly district in the Western Ghats, historically home to the martial Kodava community and once an independent princely state. Famous for its lush coffee plantations introduced during British rule, Coorg blends misty landscapes, spice estates, and a distinct culture found nowhere else in Karnataka.</p>
+
+            <h2>Nearby Attractions</h2>
+            <ul class="tips-list">
+                <li>Abbey Falls</li>
+                <li>Raja's Seat</li>
+                <li>Talacauvery</li>
+                <li>Dubare Elephant Camp</li>
+                <li>Namdroling Monastery (Golden Temple)</li>
+                <li>Mandalpatti Viewpoint</li>
+            </ul>
+
+            <h2>Travel Tips</h2>
+            <ul class="tips-list">
+                <li>Carry warm clothing — evenings and mornings can get chilly year-round.</li>
+                <li>Book homestays on coffee estates for an authentic experience.</li>
+                <li>Avoid the peak monsoon months if you dislike heavy rain and leeches.</li>
+                <li>Try authentic Kodava cuisine like Pandi Curry and Akki Roti.</li>
+                <li>Hire a local jeep driver for off-road viewpoints like Mandalpatti.</li>
+            </ul>
+
+            <h2>Gallery</h2>
+            <div class="gallery-grid">
+                <img src="{{ url_for('static', filename='images/falls.jpg') }}" alt="Coorg abbey falls" >
+                <img src="{{ url_for('static', filename='images/tala.jpg') }}" alt="Tala cauvery" >
+                <img src="{{ url_for('static', filename='images/tem.jpg') }}" alt="Coorg Namdroling monastery" >
+                <img src="{{ url_for('static', filename='images/camp.jpg') }}" alt="Dubare elephant camp" >
+                {{ photo('rajaseat.jpg', "Raja's Seat") }}
+                {{ photo('mandalpatti.jpg', 'Mandalpatti viewpoint') }}
+                {{ photo('coffee.jpg', 'Coorg coffee estate') }}
+                {{ photo('golden.jpg', 'Golden Temple, Bylakuppe') }}
+            </div>
+        </div>
+
+        <aside class="place-sidebar">
+            <div class="info-card">
+                <h3>Quick Info</h3>
+                <p><strong>🕒 Best Time to Visit:</strong><br>October to May</p>
+                <p><strong>🎟️ Entry Fee:</strong><br>Free (individual attractions may charge ₹20–₹50)</p>
+                <p><strong>⏰ Opening Hours:</strong><br>6:00 AM – 6:00 PM (most attractions)</p>
+                <p><strong>📍 Location:</strong><br>
+                <a href="https://www.google.com/maps/place/Kodagu,+Karnataka" target="_blank" rel="noopener">View on Google Maps</a></p>
+            </div>
+            <a href="{{ url_for('hotels') }}" class="btn btn-primary btn-full">View Nearby Hotels</a>
+            <a href="{{ url_for('restaurants') }}" class="btn btn-outline btn-full">View Nearby Restaurants</a>
+        </aside>
+    </div>
+</section>
+
+{% endblock %}

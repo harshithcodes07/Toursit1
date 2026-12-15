@@ -1,0 +1,6 @@
+{# Reusable photo tag: local file name (inside static/images) or full URL, with fallback #}
+{% macro photo(src, alt) -%}
+<img src="{{ src if src.startswith('http') else url_for('static', filename='images/' + src) }}"
+     alt="{{ alt }}" loading="lazy"
+     onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/placeholder.svg') }}'">
+{%- endmacro %}

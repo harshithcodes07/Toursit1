@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Explore{% endblock %}
+{% block content %}
+
+<section class="page-header">
+    <h1>Explore Destinations</h1>
+    <p>Handpicked places across Karnataka waiting to be discovered.</p>
+    <form class="search-box search-box-inline" action="{{ url_for('explore') }}" method="GET">
+        <input type="text" name="q" placeholder="Search Hampi, Mysore, Coorg, Gokarna, Badami..." value="{{ query if query else '' }}" autocomplete="off">
+        <button type="submit">🔍 Search</button>
+    </form>
+    {% if query %}
+    <p class="no-result-msg">No exact match for "<strong>{{ query }}</strong>". Try Hampi, Mysore, Coorg, Gokarna, Badami, Jog Falls or Chikmagalur — or browse below.</p>
+    {% endif %}
+</section>
+
+<section class="section-container">
+    <div class="destination-grid">
+        <a href="{{ url_for('hampi') }}" class="destination-card">
+            <img src="{{ url_for('static', filename='images/hampi.jpg') }}" alt="Hampi" onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=600'">
+            <div class="destination-info">
+                <h3>Hampi</h3>
+                <p>Ancient ruins of the Vijayanagara Empire, UNESCO World Heritage Site.</p>
+            </div>
+        </a>
+        <a href="{{ url_for('mysore') }}" class="destination-card">
+            <img src="{{ url_for('static', filename='images/mysore.jpg') }}" alt="Mysore" onerror="this.src='https://images.unsplash.com/photo-1600100397608-f00312c6d78e?w=600'">
+            <div class="destination-info">
+                <h3>Mysore</h3>
+                <p>The City of Palaces — home to Mysore Palace and vibrant Dasara festivities.</p>
+            </div>
+        </a>
+        <a href="{{ url_for('coorg') }}" class="destination-card">
+            <img src="{{ url_for('static', filename='images/coorg.jpg') }}" alt="Coorg" onerror="this.src='https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=600'">
+            <div class="destination-info">
+                <h3>Coorg</h3>
+                <p>The Scotland of India — misty hills, waterfalls, and coffee estates.</p>
+            </div>
+        </a>
+        {% for slug, p in places.items() %}
+        <a href="{{ url_for('place', slug=slug) }}" class="destination-card">
+            <img src="{{ url_for('static', filename='images/' + p.hero) }}" alt="{{ p.name }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/placeholder.svg') }}'">
+            <div class="destination-info">
+                <h3>{{ p.name }}</h3>
+                <p>{{ p.tagline }}.</p>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

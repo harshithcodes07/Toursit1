@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>Discover the Soul of <span>Karnataka</span></h1>
+        <p class="hero-subtitle">From the ruins of Hampi to the misty hills of Coorg — your next adventure starts here.</p>
+
+        <form class="search-box" action="{{ url_for('explore') }}" method="GET" id="heroSearchForm">
+            <input type="text" name="q" id="heroSearchInput" placeholder="Search Hampi, Mysore, or Coorg..." autocomplete="off">
+            <button type="submit">🔍 Search</button>
+        </form>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('explore') }}" class="btn btn-primary">Explore Now</a>
+            {% if not logged_in_user %}
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+            {% endif %}
+            <a href="{{ url_for('contact') }}" class="btn btn-outline-light">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-container">
+    <h2 class="section-title">Why Travel With Us?</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🏛️</div>
+            <h3>Rich Heritage</h3>
+            <p>Explore UNESCO World Heritage sites and centuries-old temples across Karnataka.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🏨</div>
+            <h3>Best Stays</h3>
+            <p>Curated hotel recommendations that fit every budget and travel style.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🍽️</div>
+            <h3>Local Flavors</h3>
+            <p>Discover authentic restaurants serving the best regional cuisine.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🗺️</div>
+            <h3>Trusted Guides</h3>
+            <p>Detailed travel tips, maps, and itineraries for a stress-free trip.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_macros.html" import photo %}
+{% block title %}Mysore{% endblock %}
+{% block content %}
+
+<section class="place-hero" style="background-image: url('{{ url_for('static', filename='images/mysore.jpg') }}');">
+    <div class="place-hero-overlay"></div>
+    <div class="place-hero-content">
+        <h1>Mysore</h1>
+        <p>The City of Palaces</p>
+    </div>
+</section>
+
+<section class="section-container place-details">
+    <div class="place-grid">
+        <div class="place-main">
+            <h2>History</h2>
+            <p>Mysore served as the capital of the Kingdom of Mysore under the Wadiyar dynasty for centuries. Renowned for its grand palaces, silk sarees, and sandalwood, the city bursts into color every year during the world-famous Mysore Dasara festival, celebrating its royal heritage with parades and illuminated monuments.</p>
+
+            <h2>Nearby Attractions</h2>
+            <ul class="tips-list">
+                <li>Mysore Palace</li>
+                <li>Chamundi Hills</li>
+                <li>Brindavan Gardens</li>
+                <li>St. Philomena's Church</li>
+                <li>Mysore Zoo</li>
+                <li>Devaraja Market</li>
+            </ul>
+
+            <h2>Travel Tips</h2>
+            <ul class="tips-list">
+                <li>Visit Mysore Palace in the evening on Sundays to see it illuminated with 100,000 lights.</li>
+                <li>Try local delicacies like Mysore Pak and Mysore Masala Dosa.</li>
+                <li>Plan your visit during Dasara (Sept–Oct) for grand celebrations.</li>
+                <li>Bargain respectfully while shopping at Devaraja Market.</li>
+                <li>Book palace tickets online in advance during peak season.</li>
+            </ul>
+
+            <h2>Gallery</h2>
+            <div class="gallery-grid">
+                <img src="{{ url_for('static', filename='images/palace.jpg') }}" alt="mysore palace">
+                <img src="{{ url_for('static', filename='images/temple.jpg') }}" alt="mysore temple">
+                <img src="{{ url_for('static', filename='images/garden.jpg') }}" alt="mysore garden">
+                <img src="{{ url_for('static', filename='images/lake.jpg') }}" alt="mysore lake">
+                {{ photo('chamundi.jpg', 'Chamundi Hills') }}
+                {{ photo('church.jpg', "St. Philomena's Church") }}
+                {{ photo('zoo.jpg', 'Mysore Zoo') }}
+                {{ photo('market.jpg', 'Devaraja Market') }}
+                {{ photo('brindavan.jpg', 'Brindavan Gardens musical fountain') }}
+                {{ photo('lalitha-mahal.jpg', 'Lalitha Mahal Palace') }}
+                {{ photo('jaganmohan.jpg', 'Jaganmohan Palace') }}
+                {{ photo('nandi.jpg', 'Nandi Bull, Chamundi Hills') }}
+                {{ photo('dasara.jpg', 'Mysore Dasara procession') }}
+                {{ photo('karanji.jpg', 'Karanji Lake') }}
+            </div>
+        </div>
+
+        <aside class="place-sidebar">
+            <div class="info-card">
+                <h3>Quick Info</h3>
+                <p><strong>🕒 Best Time to Visit:</strong><br>October to March</p>
+                <p><strong>🎟️ Entry Fee:</strong><br>₹150 (Indians) / ₹500 (Foreigners) — Mysore Palace</p>
+                <p><strong>⏰ Opening Hours:</strong><br>10:00 AM – 5:30 PM daily</p>
+                <p><strong>📍 Location:</strong><br>
+                <a href="https://www.google.com/maps/place/Mysuru,+Karnataka" target="_blank" rel="noopener">View on Google Maps</a></p>
+            </div>
+            <a href="{{ url_for('hotels') }}" class="btn btn-primary btn-full">View Nearby Hotels</a>
+            <a href="{{ url_for('restaurants') }}" class="btn btn-outline btn-full">View Nearby Restaurants</a>
+        </aside>
+    </div>
+</section>
+
+{% endblock %}

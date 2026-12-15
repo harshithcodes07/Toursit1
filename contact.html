@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+
+<section class="page-header">
+    <h1>Get In Touch</h1>
+    <p>Have questions about your trip? We'd love to help.</p>
+</section>
+
+<section class="contact-section">
+    <div class="contact-card">
+        <form action="{{ url_for('contact') }}" method="POST" id="contactForm" novalidate>
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required placeholder="Your full name">
+                <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="Your email address">
+                <span class="error-msg" id="contactEmailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="Your phone number">
+                <span class="error-msg" id="phoneError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" placeholder="Your city">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Tell us how we can help..."></textarea>
+                <span class="error-msg" id="messageError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+        </form>
+    </div>
+
+    <div class="contact-info">
+        <h3>Contact Information</h3>
+        <p>📍 Bengaluru, Karnataka, India</p>
+        <p>📞 +91 80000 00000</p>
+        <p>✉️ info@touristguide.com</p>
+        <div class="social-icons">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof validateContactForm === 'function') {
+            validateContactForm();
+        }
+    });
+</script>
+{% endblock %}

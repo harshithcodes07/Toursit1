@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_macros.html" import photo %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+
+<section class="place-hero" style="background-image: url('{{ url_for('static', filename='images/' + p.hero) }}'), linear-gradient(135deg, #2b6a8a, #e0a458);">
+    <div class="place-hero-overlay"></div>
+    <div class="place-hero-content">
+        <h1>{{ p.name }}</h1>
+        <p>{{ p.tagline }}</p>
+    </div>
+</section>
+
+<section class="section-container place-details">
+    <div class="place-grid">
+        <div class="place-main">
+            <h2>About</h2>
+            <p>{{ p.summary }}</p>
+
+            <h2>Nearby Attractions</h2>
+            <ul class="tips-list">{% for a in p.attractions %}<li>{{ a }}</li>{% endfor %}</ul>
+
+            <h2>Travel Tips</h2>
+            <ul class="tips-list">{% for t in p.tips %}<li>{{ t }}</li>{% endfor %}</ul>
+
+            <h2>Gallery</h2>
+            <div class="gallery-grid">
+                {% for f, alt in p.gallery %}{{ photo(f, alt) }}{% endfor %}
+            </div>
+        </div>
+
+        <aside class="place-sidebar">
+            <div class="info-card">
+                <h3>Quick Info</h3>
+                <p><strong>🕒 Best Time to Visit:</strong><br>{{ p.best_time }}</p>
+                <p><strong>🎟️ Entry Fee:</strong><br>{{ p.fee }}</p>
+                <p><strong>⏰ Opening Hours:</strong><br>{{ p.hours }}</p>
+                <p><strong>📍 Location:</strong><br>
+                <a href="https://www.google.com/maps/place/{{ p.map }}" target="_blank" rel="noopener">View on Google Maps</a></p>
+            </div>
+            <a href="{{ url_for('hotels') }}" class="btn btn-primary btn-full">View Nearby Hotels</a>
+            <a href="{{ url_for('restaurants') }}" class="btn btn-outline btn-full">View Nearby Restaurants</a>
+        </aside>
+    </div>
+</section>
+
+{% endblock %}

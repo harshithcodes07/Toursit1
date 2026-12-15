@@ -1,0 +1,11 @@
+Drop these photos into static/images/ (any JPG, ~1200px wide). Until then a "Photo coming soon" placeholder is shown.
+
+HAMPI:       lotus.jpg matanga.jpg coracle.jpg bazaar.jpg
+MYSORE:      chamundi.jpg church.jpg zoo.jpg market.jpg
+COORG:       rajaseat.jpg mandalpatti.jpg coffee.jpg golden.jpg
+GOKARNA:     gokarna.jpg (cover) gokarna1.jpg gokarna2.jpg gokarna3.jpg gokarna4.jpg
+BADAMI:      badami.jpg  (cover) badami1.jpg  badami2.jpg  badami3.jpg  badami4.jpg
+JOG FALLS:   jog.jpg     (cover) jog1.jpg     jog2.jpg     jog3.jpg     jog4.jpg
+CHIKMAGALUR: chikmagalur.jpg (cover) chik1.jpg chik2.jpg chik3.jpg chik4.jpg
+
+MYSORE (extra): brindavan.jpg lalitha-mahal.jpg jaganmohan.jpg nandi.jpg dasara.jpg karanji.jpg

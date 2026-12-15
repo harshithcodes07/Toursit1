@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_macros.html" import photo %}
+{% block title %}Hampi{% endblock %}
+{% block content %}
+
+<section class="place-hero" style="background-image: url('{{ url_for('static', filename='images/hampi.jpg') }}');">
+    <div class="place-hero-overlay"></div>
+    <div class="place-hero-content">
+        <h1>Hampi</h1>
+        <p>The Ruined City of the Vijayanagara Empire</p>
+    </div>
+</section>
+
+<section class="section-container place-details">
+    <div class="place-grid">
+        <div class="place-main">
+            <h2>History</h2>
+            <p>Hampi was the capital of the mighty Vijayanagara Empire in the 14th century and once rivaled Rome in size and splendor. Today, its sprawling ruins of temples, royal complexes, and market streets stand as a UNESCO World Heritage Site, offering a glimpse into a golden era of South Indian architecture, trade, and culture.</p>
+
+            <h2>Nearby Attractions</h2>
+            <ul class="tips-list">
+                <li>Virupaksha Temple</li>
+                <li>Vittala Temple & Stone Chariot</li>
+                <li>Hampi Bazaar</li>
+                <li>Matanga Hill (sunrise point)</li>
+                <li>Lotus Mahal & Elephant Stables</li>
+                <li>Tungabhadra River & Coracle Rides</li>
+            </ul>
+
+            <h2>Travel Tips</h2>
+            <ul class="tips-list">
+                <li>Rent a bicycle or moped to cover the widespread ruins comfortably.</li>
+                <li>Carry water and sun protection — the terrain is rocky and exposed.</li>
+                <li>Visit Matanga Hill early morning for the best sunrise views.</li>
+                <li>Hire a licensed local guide to understand the historical context.</li>
+                <li>Modest clothing is recommended near temple complexes.</li>
+            </ul>
+
+            <h2>Gallery</h2>
+            <div class="gallery-grid">
+                <img src="{{ url_for('static', filename='images/ham.jpg') }}" alt="stone chariot">
+                <img src="{{ url_for('static', filename='images/viru.jpg') }}" alt="virupaksha temple">
+                <img src="{{ url_for('static', filename='images/land.jpg') }}" alt="hampi landscape">
+                <img src="{{ url_for('static', filename='images/elephant.jpg') }}" alt="elephant stables">
+                {{ photo('lotus.jpg', 'Lotus Mahal') }}
+                {{ photo('matanga.jpg', 'Matanga Hill sunrise') }}
+                {{ photo('coracle.jpg', 'Coracle ride on Tungabhadra') }}
+                {{ photo('bazaar.jpg', 'Hampi Bazaar') }}
+            </div>
+        </div>
+
+        <aside class="place-sidebar">
+            <div class="info-card">
+                <h3>Quick Info</h3>
+                <p><strong>🕒 Best Time to Visit:</strong><br>October to February</p>
+                <p><strong>🎟️ Entry Fee:</strong><br>₹40 (Indians) / ₹600 (Foreigners) — Group Monuments Ticket</p>
+                <p><strong>⏰ Opening Hours:</strong><br>6:00 AM – 6:00 PM daily</p>
+                <p><strong>📍 Location:</strong><br>
+                <a href="https://www.google.com/maps/place/Hampi,+Karnataka" target="_blank" rel="noopener">View on Google Maps</a></p>
+            </div>
+            <a href="{{ url_for('hotels') }}" class="btn btn-primary btn-full">View Nearby Hotels</a>
+            <a href="{{ url_for('restaurants') }}" class="btn btn-outline btn-full">View Nearby Restaurants</a>
+        </aside>
+    </div>
+</section>
+
+{% endblock %}
