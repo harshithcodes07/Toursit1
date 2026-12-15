@@ -1,15 +1,42 @@
 import os
-from flask import Flask, render_template, request, redirect, session, url_for, flash
+from flask import Flask, render_template, request, redirect, session, url_for, flash, send_from_directory, abort
+from jinja2 import ChoiceLoader, FileSystemLoader
 import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# static_folder=None: we serve static files ourselves (below) so the site works whether
+# files are in templates/ + static/ folders OR all loose in the repo's top level.
+app = Flask(__name__, static_folder=None)
+app.jinja_loader = ChoiceLoader([
+    FileSystemLoader(os.path.join(BASE_DIR, "templates")),
+    FileSystemLoader(BASE_DIR),
+])
+
+_STATIC_DIRS = [
+    os.path.join(BASE_DIR, "static"),
+    os.path.join(BASE_DIR, "static", "images"),
+    os.path.join(BASE_DIR, "static", "images", "static"),
+    os.path.join(BASE_DIR, "images"),
+    BASE_DIR,
+]
+_STATIC_EXT = (".css", ".js", ".jpg", ".jpeg", ".png", ".svg", ".webp", ".gif", ".ico")
+
+@app.route("/static/<path:filename>", endpoint="static")
+def static(filename):
+    if not filename.lower().endswith(_STATIC_EXT):
+        abort(404)
+    name = os.path.basename(filename)
+    for d in _STATIC_DIRS:
+        if os.path.isfile(os.path.join(d, name)):
+            return send_from_directory(d, name)
+    abort(404)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-secret-key")  # set SECRET_KEY on Render
 
 # -----------------------------
 # Database Connection Function
 # -----------------------------
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("DB_PATH", os.path.join(BASE_DIR, "guide.db"))
 
 def get_db_connection():
@@ -57,19 +84,6 @@ def current_user():
 def inject_user():
     # Makes `logged_in_user` available in every template automatically
     return {"logged_in_user": current_user()}
-
-
-# -----------------------------
-# TEMPORARY: shows which files Render can see. Delete after fixing.
-# -----------------------------
-@app.route("/debug")
-def debug_files():
-    lines = []
-    for root, dirs, files in os.walk(BASE_DIR):
-        dirs[:] = [d for d in dirs if d not in (".git", ".venv", "__pycache__")]
-        for f in sorted(files):
-            lines.append(os.path.relpath(os.path.join(root, f), BASE_DIR))
-    return "<pre>BASE_DIR: " + BASE_DIR + "\n\n" + "\n".join(sorted(lines)) + "</pre>"
 
 # -----------------------------
 # Landing / Welcome page
